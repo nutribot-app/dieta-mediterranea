@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dieta Mediterrânica e diabetes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: caloroso, simples e prático, para adultos com diabetes tipo 2 que leem no telemóvel.
+   IDEA: um folheto de centro de saúde dobrado em três, com o prato como peça central.
+   PICTURE: prato visto de cima, metade hortícolas, um quarto cereais integrais, um quarto proteína, azeite e água ao lado.
+   COLOUR and TYPE: branco, azul mediterrâneo, verde-azeitona e vermelho-tomate; Sora para títulos, Nunito Sans para texto.
+   LAYOUT: faixas de largura total; abertura com título e prato, depois os 10 princípios, o dia a dia e as trocas. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b1624);--ink:light-dark(#13212f,#e8eef5);--soft:light-dark(#4b5b6b,#a9b8c7);
+  --sea:light-dark(#0e4c92,#7fb2ee);--seaband:light-dark(#0e4c92,#0f2c4f);--olive:light-dark(#5f7324,#a9c062);
+  --tomato:light-dark(#cf3f26,#ff8a72);--card:light-dark(#f1f6fb,#122236);--line:light-dark(#d6e2ee,#21364f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px}
+p{margin:0 0 .8em;max-width:68ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .lead{font-size:19px;color:var(--soft)}
+.plate{width:100%;max-width:460px;justify-self:center;aspect-ratio:1/1}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-weight:600;font-size:15px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;background:var(--c)}
+.sea{background:var(--seaband);color:#fff}.sea p{color:#dbe8f7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:22px;padding:0;list-style:none;counter-reset:n}
+.grid li{background:rgba(255,255,255,.08);border-radius:14px;padding:16px 18px 14px 58px;position:relative;counter-increment:n}
+.grid li::before{content:counter(n);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:#fff;color:#0e4c92;font:700 15px/30px Sora,sans-serif;text-align:center}
+.grid b{display:block;color:#fff;margin-bottom:2px}
+.freq{display:grid;gap:12px;margin-top:20px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border-radius:14px;padding:16px 18px}
+.row h3{margin:0;color:var(--c)}
+.row p{margin:0}
+.dia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:20px}
+.dia div{border:2px solid var(--line);border-radius:14px;padding:16px 18px}
+.dia h3{color:var(--sea)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Sora,sans-serif;font-size:15px;color:var(--sea)}
+td:first-child{color:var(--tomato);font-weight:600}td:last-child{color:var(--olive);font-weight:700}
+.note{background:var(--card);border-left:0;border-radius:14px;padding:18px 20px}
+.foot{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+.foot p{max-width:none}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.plate{max-width:340px}.row{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);font-weight:400}}
+@media(prefers-reduced-motion:no-preference){.plate .steam{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>Dieta Mediterrânica: um aliado no controlo da diabetes</h1>
+    <p class="lead">Comer à mediterrânica é comer como sempre se comeu em Portugal: sopa, hortícolas, fruta, leguminosas, peixe, pão de qualidade e azeite, cozinhados de forma simples e partilhados à mesa.</p>
+    <p>Este padrão alimentar ajuda a controlar a glicemia, o peso e a tensão arterial, e protege o coração. Não é uma dieta de restrição: é uma forma de escolher, combinar e cozinhar os alimentos.</p>
+    <div class="legend">
+      <span style="--c:#5f7324">Metade: hortícolas</span>
+      <span style="--c:#c98a2b">Um quarto: cereais integrais, batata ou leguminosas</span>
+      <span style="--c:#cf3f26">Um quarto: peixe, ovo ou carne branca</span>
+    </div>
+  </div>
+  <svg class="plate" viewBox="0 0 400 400" role="img" aria-label="Prato equilibrado: metade hortícolas, um quarto cereais integrais, um quarto proteína, com azeite e um copo de água">
+    <defs>
+      <radialGradient id="pl" cx="45%" cy="40%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6edf4"/></radialGradient>
+      <radialGradient id="leaf" cx="40%" cy="35%"><stop offset="0" stop-color="#9dbb4a"/><stop offset="1" stop-color="#4f6420"/></radialGradient>
+    </defs>
+    <ellipse cx="190" cy="212" rx="160" ry="160" fill="#000" opacity=".12"/>
+    <circle cx="185" cy="200" r="160" fill="url(#pl)" stroke="#cfdae6" stroke-width="3"/>
+    <circle cx="185" cy="200" r="128" fill="#fbfdff" stroke="#e1e9f1" stroke-width="2"/>
+    <!-- metade hortícolas -->
+    <path d="M185 72 A128 128 0 0 0 185 328 Z" fill="url(#leaf)"/>
+    <g fill="#cf3f26"><circle cx="112" cy="150" r="17"/><circle cx="96" cy="230" r="15"/><circle cx="140" cy="292" r="14"/></g>
+    <g fill="#f4a63a"><rect x="128" y="190" width="40" height="11" rx="5" transform="rotate(-30 148 195)"/><rect x="110" y="262" width="36" height="10" rx="5" transform="rotate(20 128 267)"/></g>
+    <g fill="#b9d36a" opacity=".9"><circle cx="150" cy="120" r="9"/><circle cx="160" cy="240" r="10"/><circle cx="90" cy="190" r="8"/></g>
+    <!-- um quarto cereais/leguminosas -->
+    <path d="M185 72 A128 128 0 0 1 313 200 L185 200 Z" fill="#e8c27a"/>
+    <g fill="#c98a2b"><circle cx="220" cy="120" r="7"/><circle cx="245" cy="140" r="7"/><circle cx="270" cy="170" r="7"/><circle cx="232" cy="165" r="7"/><circle cx="205" cy="150" r="7"/><circle cx="260" cy="118" r="6"/><circle cx="285" cy="185" r="6"/></g>
+    <!-- um quarto proteína -->
+    <path d="M185 200 L313 200 A128 128 0 0 1 185 328 Z" fill="#f3d9cf"/>
+    <path d="M205 240 q40 -25 85 0 q-10 30 -45 40 q-35 -5 -40 -40z" fill="#e48a6a"/>
+    <path d="M215 250 q30 -14 60 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
+    <path d="M220 265 q25 -10 48 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
+    <!-- azeite -->
+    <g transform="translate(330 300)">
+      <path d="M-14 -40 h28 v8 q14 10 14 30 v40 q0 10 -10 10 h-36 q-10 0 -10 -10 v-40 q0 -20 14 -30z" fill="#9aa83a" stroke="#5f7324" stroke-width="3"/>
+      <rect x="-10" y="-56" width="20" height="16" rx="3" fill="#5f7324"/>
+    </g>
+    <!-- água -->
+    <g class="steam" transform="translate(338 120)">
+      <path d="M-22 -40 h44 l-6 80 h-32z" fill="#cfe4fb" stroke="#0e4c92" stroke-width="3" opacity=".9"/>
+      <path d="M-19 -15 h38 l-4 52 h-30z" fill="#8fc0f2" opacity=".8"/>
+    </g>
+  </svg>
+</div></section>
+
+<section class="band sea"><div class="wrap">
+  <h2>Os 10 princípios da Dieta Mediterrânica</h2>
+  <p>Adaptado do decálogo do Programa Nacional para a Promoção da Alimentação Saudável (DGS).</p>
+  <ol class="grid">
+    <li><b>Cozinhar de forma simples</b>Prefira cozidos, grelhados, estufados e sopas, que preservam os nutrientes.</li>
+    <li><b>Muitos alimentos de origem vegetal</b>Hortícolas, fruta, cereais pouco refinados, leguminosas e frutos gordos são a base.</li>
+    <li><b>Alimentos frescos, da época e locais</b>São mais saborosos e nutritivos.</li>
+    <li><b>Azeite como gordura principal</b>Para cozinhar e temperar, em vez de manteiga ou banha.</li>
+    <li><b>Lacticínios com moderação</b>Leite, iogurte e queijo, de preferência magros e sem açúcar.</li>
+    <li><b>Peixe com frequência</b>Mais vezes peixe do que carne; carne vermelha poucas vezes.</li>
+    <li><b>Ervas aromáticas em vez de sal</b>Alho, cebola, salsa, coentros, louro e limão dão sabor sem sal.</li>
+    <li><b>Água como bebida principal</b>Ao longo do dia, em vez de refrigerantes e sumos.</li>
+    <li><b>Fruta fresca como sobremesa</b>Doces e bolos só em ocasiões especiais.</li>
+    <li><b>Comer à mesa e mexer-se</b>Refeições em convívio, sem pressa, e atividade física todos os dias.</li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Com que frequência?</h2>
+  <p>Orientações gerais. As quantidades certas para si dependem do seu peso, atividade e medicação: peça um plano ao seu nutricionista.</p>
+  <div class="freq">
+    <div class="row" style="--c:var(--olive)"><h3>Todos os dias</h3><p>Hortícolas ao almoço e ao jantar (sopa e prato), fruta inteira, pão e cereais integrais, leguminosas, azeite, água, um punhado de frutos gordos sem sal, lacticínios magros.</p></div>
+    <div class="row" style="--c:var(--sea)"><h3>Várias vezes por semana</h3><p>Peixe (incluindo sardinha, cavala e outros peixes gordos), ovos e carnes brancas, como frango, peru e coelho.</p></div>
+    <div class="row" style="--c:var(--tomato)"><h3>Raramente</h3><p>Carne vermelha, enchidos e fiambre, manteiga e natas, bolos, bolachas e pastelaria, refrigerantes e sumos açucarados, fritos e alimentos muito salgados.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Cuidados especiais na diabetes</h2>
+  <div class="dia">
+    <div><h3>Distribua os hidratos de carbono</h3><p>Pão, arroz, massa, batata, leguminosas e fruta sobem a glicemia. Não os corte: reparta-os pelas refeições, em porções moderadas, sempre acompanhados de hortícolas.</p></div>
+    <div><h3>Prefira o integral</h3><p>Pão de mistura ou integral, arroz e massa integrais e leguminosas têm mais fibra e fazem a glicemia subir mais devagar.</p></div>
+    <div><h3>Fruta sim, sumo não</h3><p>Coma a fruta inteira e com casca, uma peça de cada vez. Os sumos, mesmo naturais, sobem a glicemia muito depressa.</p></div>
+    <div><h3>Não salte refeições</h3><p>Coma a horas regulares, de 3 em 3 ou de 4 em 4 horas, sobretudo se faz insulina ou certos comprimidos.</p></div>
+    <div><h3>Vinho: se beber, pouco</h3><p>Não é obrigatório. Se beber, só às refeições e em pequena quantidade, e fale com o seu médico, porque o álcool pode baixar demasiado o açúcar no sangue.</p></div>
+    <div><h3>Mexa-se</h3><p>Uma caminhada de 30 minutos na maior parte dos dias ajuda a baixar a glicemia, sobretudo depois das refeições.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Trocas simples</h2>
+  <table class="stack">
+    <thead><tr><th>Em vez de…</th><th>Experimente…</th></tr></thead>
+    <tbody>
+      <tr><td>Manteiga ou margarina no pão</td><td>Um fio de azeite, tomate ou queijo fresco</td></tr>
+      <tr><td>Refrigerante ou sumo</td><td>Água, com limão, hortelã ou canela</td></tr>
+      <tr><td>Pão branco</td><td>Pão de mistura, centeio ou integral</td></tr>
+      <tr><td>Bolachas ou bolos ao lanche</td><td>Uma peça de fruta com iogurte natural ou um punhado de nozes</td></tr>
+      <tr><td>Bife de vaca ou salsichas</td><td>Peixe, frango, peru ou um prato de feijão ou grão</td></tr>
+      <tr><td>Sal no tempero</td><td>Alho, ervas aromáticas, limão e especiarias</td></tr>
+      <tr><td>Batata frita</td><td>Batata cozida ou assada com casca, em menor quantidade</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="note">
+    <h3>Lembre-se</h3>
+    <p>Este folheto dá orientações gerais e não substitui o acompanhamento de saúde. Para um plano alimentar adaptado a si, fale com o seu médico de família ou peça uma consulta de nutrição.</p>
+  </div>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <p>Folheto elaborado por Ana Conceição, Bruna Sousa e Maria Malavé, estudantes do Curso de Licenciatura em Dietética e Nutrição da Escola Superior de Saúde da Universidade Politécnica de Bragança, no âmbito do projeto «Relação entre literacia nutricional, qualidade da dieta e controlo glicémico em adultos com diabetes mellitus tipo 2». Orientação: Mara Sofia Rodrigues e Ana Manuela Onofre Meireles.</p>
+  <p>Fontes: Direção-Geral da Saúde, Programa Nacional para a Promoção da Alimentação Saudável, Dieta Mediterrânica (decálogo); American Diabetes Association, Standards of Care in Diabetes 2026.</p>
+</div></footer>
+
+</body>
+</html>
